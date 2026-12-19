@@ -1,0 +1,121 @@
+name: PR Multi-Kernel Verification
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  verify:
+    runs-on: ${{ vars.MATHVAULT_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup uv & Python
+        uses: astral-sh/setup-uv@v4
+
+      - name: Install Python dependencies
+        run: uv sync --frozen || uv sync
+
+      - name: Check contributor PR path & Lean safety policy
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, '\n') }}
+        run: |
+          git diff --name-only "$BASE_SHA" "$HEAD_SHA" > /tmp/changed_files.txt
+          printf '%s\n' "$PR_LABELS" > /tmp/pr_labels.txt
+          uv run mathvault check-pr-paths --files-from /tmp/changed_files.txt --labels-from /tmp/pr_labels.txt
+
+      - name: Install elan & Lean 4 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Lake & Mathlib artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            .lake/packages
+            .lake/build
+          key: lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}
+          restore-keys: |
+            lake-${{ runner.os }}-
+
+      - name: Fetch Mathlib prebuilt cache
+        run: lake exe cache get || true
+
+      - name: Setup Rust & Build nanoda kernel
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache nanoda binary
+        uses: actions/cache@v4
+        with:
+          path: nanoda_bin
+          key: nanoda-${{ runner.os }}-v1
+
+      - name: Build nanoda
+        run: |
+          mkdir -p nanoda_bin
+          if [ ! -x nanoda_bin/nanoda ]; then
+            git clone --depth 1 https://github.com/ammkrn/nanoda_lib.git /tmp/nanoda_src
+            cargo build --release --manifest-path /tmp/nanoda_src/Cargo.toml
+            cp /tmp/nanoda_src/target/release/nanoda_bin nanoda_bin/nanoda
+          fi
+          echo "$PWD/nanoda_bin" >> "$GITHUB_PATH"
+
+      - name: Build Lean kernels (lean4lean, lean4export, mv-extract)
+        run: |
+          lake build lean4lean lean4export mv-extract
+
+      - name: Run Multi-Kernel Verification (Lean 4 + lean4lean + nanoda + Axiom Audit)
+        id: verify
+        run: |
+          set -o pipefail
+          ulimit -s unlimited || true
+          uv run mathvault verify --output /tmp/extracted_graph.json | tee /tmp/verify_report.txt
+
+      - name: Classify PR (Proof-Only vs Spec Change) & Enforce Immutability
+        if: success()
+        run: |
+          set -o pipefail
+          uv run mathvault classify-pr --base data/extracted_graph.json --head /tmp/extracted_graph.json --state data/state.json --strict-immutability --labels-from /tmp/pr_labels.txt | tee /tmp/pr_classification.txt
+
+      - name: Write Job Step Summary (visible on Fork PRs too)
+        if: always()
+        run: |
+          echo "### MathVault Multi-Kernel Verification" >> "$GITHUB_STEP_SUMMARY"
+          if [ -s /tmp/pr_classification.txt ]; then
+            cat /tmp/pr_classification.txt >> "$GITHUB_STEP_SUMMARY"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat /tmp/verify_report.txt >> "$GITHUB_STEP_SUMMARY" || echo "No verification report generated." >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment verification summary on PR
+        if: always() && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const classification = fs.existsSync('/tmp/pr_classification.txt')
+              ? fs.readFileSync('/tmp/pr_classification.txt', 'utf8').trim() + '\n\n'
+              : '';
+            const report = fs.existsSync('/tmp/verify_report.txt')
+              ? fs.readFileSync('/tmp/verify_report.txt', 'utf8')
+              : 'Verification step did not produce a report.';
+            const status = '${{ job.status }}' === 'success' ? '✅ Passed' : '❌ Failed';
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `### MathVault Multi-Kernel Verification: ${status}\n\n${classification}\`\`\`\n${report.slice(0, 4000)}\n\`\`\``
+            });

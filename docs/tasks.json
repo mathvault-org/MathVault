@@ -1,0 +1,166 @@
+{
+  "generated_at": "2026-12-19T15:59:48+00:00",
+  "lean_version": "4.36.0",
+  "repository": "https://github.com/mathvault-org/MathVault",
+  "dashboard": "https://mathvault-org.github.io/MathVault/",
+  "agents_guide": "https://github.com/mathvault-org/MathVault/blob/main/AGENTS.md",
+  "rules": {
+    "allowed_pr_prefixes": [
+      "Vault/"
+    ],
+    "allowed_pr_files": [
+      "Vault.lean"
+    ],
+    "allowed_pr_extensions": [
+      ".lean",
+      ".md"
+    ],
+    "forbidden_syntax": [
+      "import Lean",
+      "unsafe",
+      "@[extern]",
+      "@[implemented_by]",
+      "@[init]",
+      "@[builtin_init]",
+      "macro/macro_rules/elab/elab_rules/syntax/declare_syntax_cat"
+    ],
+    "immutability": "Do not rewrite, delete, or re-introduce sorry into existing propositions; Verified+Approved propositions are permanently locked (Vault Lock).",
+    "check_before_pr": "Run `uv run mathvault check-pr-paths --files <changed_files>` and check open PRs to avoid duplicate work."
+  },
+  "total_open_tasks": 7,
+  "tasks": [
+    {
+      "rank": 1,
+      "name": "Vault.NumberTheory.ErdosStraus.erdos_straus_mod4_eq3",
+      "module": "Vault.NumberTheory.ErdosStraus",
+      "file_path": "Vault/NumberTheory/ErdosStraus.lean",
+      "related_doc": "Vault/NumberTheory/ErdosStraus.md",
+      "type_pretty": "∀ (k : Nat), Vault.NumberTheory.ErdosStraus.ErdosStrausHolds (instHAdd.hAdd (instHMul.hMul 4 k) 3)",
+      "review_status": "Unreviewed",
+      "pagerank": 0.044831,
+      "direct_domino_count": 1,
+      "total_downstream_count": 3,
+      "author": "mathvault-bot",
+      "disproof_name": "Vault.NumberTheory.ErdosStraus.erdos_straus_mod4_eq3_disproof",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Vault.NumberTheory.ErdosStraus.erdos_straus_mod8_eq1",
+      "module": "Vault.NumberTheory.ErdosStraus",
+      "file_path": "Vault/NumberTheory/ErdosStraus.lean",
+      "related_doc": "Vault/NumberTheory/ErdosStraus.md",
+      "type_pretty": "∀ (k : Nat), GE.ge k 1 → Vault.NumberTheory.ErdosStraus.ErdosStrausHolds (instHAdd.hAdd (instHMul.hMul 8 k) 1)",
+      "review_status": "Unreviewed",
+      "pagerank": 0.041468,
+      "direct_domino_count": 0,
+      "total_downstream_count": 2,
+      "author": "mathvault-bot",
+      "disproof_name": "Vault.NumberTheory.ErdosStraus.erdos_straus_mod8_eq1_disproof",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Vault.NumberTheory.ErdosStraus.erdos_straus_mod8_eq5",
+      "module": "Vault.NumberTheory.ErdosStraus",
+      "file_path": "Vault/NumberTheory/ErdosStraus.lean",
+      "related_doc": "Vault/NumberTheory/ErdosStraus.md",
+      "type_pretty": "∀ (k : Nat), Vault.NumberTheory.ErdosStraus.ErdosStrausHolds (instHAdd.hAdd (instHMul.hMul 8 k) 5)",
+      "review_status": "Unreviewed",
+      "pagerank": 0.041468,
+      "direct_domino_count": 0,
+      "total_downstream_count": 2,
+      "author": "mathvault-bot",
+      "disproof_name": "Vault.NumberTheory.ErdosStraus.erdos_straus_mod8_eq5_disproof",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Vault.NumberTheory.Collatz.collatz_odd",
+      "module": "Vault.NumberTheory.Collatz",
+      "file_path": "Vault/NumberTheory/Collatz.lean",
+      "related_doc": "Vault/NumberTheory/Collatz.md",
+      "type_pretty": "∀ (k : Nat), Vault.NumberTheory.Collatz.ReachesOne (instHAdd.hAdd (instHMul.hMul 2 k) 1)",
+      "review_status": "Unreviewed",
+      "pagerank": 0.03877,
+      "direct_domino_count": 1,
+      "total_downstream_count": 1,
+      "author": "mathvault-bot",
+      "disproof_name": "Vault.NumberTheory.Collatz.collatz_odd_disproof",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Vault.NumberTheory.Collatz.reachesOne_four_mul_add_one",
+      "module": "Vault.NumberTheory.Collatz",
+      "file_path": "Vault/NumberTheory/Collatz.lean",
+      "related_doc": "Vault/NumberTheory/Collatz.md",
+      "type_pretty": "∀ (k : Nat),\n  Vault.NumberTheory.Collatz.ReachesOne (instHAdd.hAdd (instHMul.hMul 3 k) 1) →\n    Vault.NumberTheory.Collatz.ReachesOne (instHAdd.hAdd (instHMul.hMul 4 k) 1)",
+      "review_status": "Unreviewed",
+      "pagerank": 0.03877,
+      "direct_domino_count": 1,
+      "total_downstream_count": 1,
+      "author": "mathvault-bot",
+      "disproof_name": "Vault.NumberTheory.Collatz.reachesOne_four_mul_add_one_disproof",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Vault.NumberTheory.Goldbach.goldbach_conjecture",
+      "module": "Vault.NumberTheory.Goldbach",
+      "file_path": "Vault/NumberTheory/Goldbach.lean",
+      "related_doc": "Vault/NumberTheory/Goldbach.md",
+      "type_pretty": "∀ (n : Nat), GE.ge n 4 → Eq (instHMod.hMod n 2) 0 → Vault.NumberTheory.Goldbach.IsSumOfTwoPrimes n",
+      "review_status": "Unreviewed",
+      "pagerank": 0.03877,
+      "direct_domino_count": 1,
+      "total_downstream_count": 1,
+      "author": "mathvault-bot",
+      "disproof_name": "Vault.NumberTheory.Goldbach.goldbach_conjecture_disproof",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Vault.NumberTheory.Goldbach.isPrime_five",
+      "module": "Vault.NumberTheory.Goldbach",
+      "file_path": "Vault/NumberTheory/Goldbach.lean",
+      "related_doc": "Vault/NumberTheory/Goldbach.md",
+      "type_pretty": "Vault.NumberTheory.Goldbach.IsPrime 5",
+      "review_status": "Unreviewed",
+      "pagerank": 0.03877,
+      "direct_domino_count": 1,
+      "total_downstream_count": 1,
+      "author": "mathvault-bot",
+      "disproof_name": "Vault.NumberTheory.Goldbach.isPrime_five_disproof",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

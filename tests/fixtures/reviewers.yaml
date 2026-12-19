@@ -1,0 +1,17 @@
+reviewers:
+  alice_math:
+    external_boost: 40.0
+    credentials:
+      - "Peer-reviewed Number Theory publications"
+  bob_lean:
+    external_boost: 35.0
+    credentials:
+      - "Mathlib contributor"
+  carol_auditor:
+    external_boost: 30.0
+    credentials:
+      - "Formal verification researcher"
+  eve_reviewer:
+    external_boost: 25.0
+    credentials:
+      - "Algebraic geometry PhD"

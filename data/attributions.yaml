@@ -1,0 +1,105 @@
+propositions:
+  Vault.Init.add_comm_self:
+    author: mathvault-bot
+    solver: mathvault-bot
+    solvers:
+    - mathvault-bot
+  Vault.NumberTheory.Collatz.collatz_conjecture:
+    author: mathvault-bot
+    solver: mathvault-bot
+    solvers:
+    - mathvault-bot
+  Vault.NumberTheory.Collatz.collatz_odd:
+    author: mathvault-bot
+  Vault.NumberTheory.Collatz.reachesOne_five:
+    author: mathvault-bot
+    solver: mathvault-bot
+    solvers:
+    - mathvault-bot
+  Vault.NumberTheory.Collatz.reachesOne_four_mul_add_one:
+    author: mathvault-bot
+  Vault.NumberTheory.Collatz.reachesOne_of_step:
+    author: mathvault-bot
+    solver: mathvault-bot
+    solvers:
+    - mathvault-bot
+  Vault.NumberTheory.Collatz.reachesOne_one:
+    author: mathvault-bot
+    solver: mathvault-bot
+    solvers:
+    - mathvault-bot
+  Vault.NumberTheory.Collatz.reachesOne_pow_two:
+    author: mathvault-bot
+    solver: mathvault-bot
+    solvers:
+    - mathvault-bot
+  Vault.NumberTheory.Collatz.reachesOne_two_mul:
+    author: mathvault-bot
+    solver: mathvault-bot
+    solvers:
+    - mathvault-bot
+  Vault.NumberTheory.ErdosStraus.erdos_straus_all_odd_ge_three:
+    author: mathvault-bot
+    solver: mathvault-bot
+    solvers:
+    - mathvault-bot
+  Vault.NumberTheory.ErdosStraus.erdos_straus_conjecture:
+    author: mathvault-bot
+    solver: mathvault-bot
+    solvers:
+    - mathvault-bot
+  Vault.NumberTheory.ErdosStraus.erdos_straus_even:
+    author: mathvault-bot
+    solver: mathvault-bot
+    solvers:
+    - mathvault-bot
+  Vault.NumberTheory.ErdosStraus.erdos_straus_mod4_eq3:
+    author: mathvault-bot
+  Vault.NumberTheory.ErdosStraus.erdos_straus_mod4_ne1:
+    author: mathvault-bot
+    solver: mathvault-bot
+    solvers:
+    - mathvault-bot
+  Vault.NumberTheory.ErdosStraus.erdos_straus_mod8_eq1:
+    author: mathvault-bot
+  Vault.NumberTheory.ErdosStraus.erdos_straus_mod8_eq5:
+    author: mathvault-bot
+  Vault.NumberTheory.ErdosStraus.erdos_straus_mul_of_holds:
+    author: mathvault-bot
+    solver: mathvault-bot
+    solvers:
+    - mathvault-bot
+  Vault.NumberTheory.Goldbach.goldbach_conjecture:
+    author: mathvault-bot
+  Vault.NumberTheory.Goldbach.goldbach_eight:
+    author: mathvault-bot
+    solver: mathvault-bot
+    solvers:
+    - mathvault-bot
+  Vault.NumberTheory.Goldbach.goldbach_four:
+    author: mathvault-bot
+    solver: mathvault-bot
+    solvers:
+    - mathvault-bot
+  Vault.NumberTheory.Goldbach.goldbach_six:
+    author: mathvault-bot
+    solver: mathvault-bot
+    solvers:
+    - mathvault-bot
+  Vault.NumberTheory.Goldbach.isPrime_five:
+    author: mathvault-bot
+  Vault.NumberTheory.Goldbach.isPrime_three:
+    author: mathvault-bot
+    solver: mathvault-bot
+    solvers:
+    - mathvault-bot
+  Vault.NumberTheory.Goldbach.isPrime_two:
+    author: mathvault-bot
+    solver: mathvault-bot
+    solvers:
+    - mathvault-bot
+  Vault.NumberTheory.Goldbach.weak_goldbach_conjecture:
+    author: mathvault-bot
+    solver: mathvault-bot
+    solvers:
+    - mathvault-bot

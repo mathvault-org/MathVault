@@ -1,0 +1,17 @@
+propositions:
+  Vault.Examples.add_comm_self:
+    author: "dave_solver"
+    solver: "dave_solver"
+  Vault.Examples.goldbach_even_gt_two:
+    author: "alice_math"
+  Vault.Examples.goldbach_sum_three_primes:
+    author: "dave_solver"
+  Vault.Examples.goldbach_weak_corollary:
+    author: "dave_solver"
+  Vault.Examples.all_primes_odd:
+    author: "dave_solver"
+  Vault.Examples.all_primes_odd_disproof:
+    author: "carol_auditor"
+    solver: "carol_auditor"
+  Vault.Examples.consequence_of_false_hyp:
+    author: "dave_solver"

@@ -1,0 +1,35 @@
+name: Specification Review / Dispute
+description: Submit an external specification approval or dispute for a Vault proposition
+title: "[Review] "
+labels: ["review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a specification review command. The daily aggregation batch parses commands from comments on this issue.
+  - type: dropdown
+    id: action
+    attributes:
+      label: Command
+      options:
+        - /approve
+        - /dispute
+        - /confirm-dispute
+        - /reject-dispute
+    validations:
+      required: true
+  - type: input
+    id: proposition
+    attributes:
+      label: Proposition Full Name
+      placeholder: "Vault.Examples.goldbach_even_gt_two"
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Rationale / Evidence
+      description: Required for /dispute (explain definition mismatch, trivialization, or inconsistent assumptions).
+      placeholder: "Explain why the specification is valid or flawed..."
+    validations:
+      required: false

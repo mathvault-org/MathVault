@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathVault — Formal Mathematics Knowledge Vault</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>MathVault</h1>
+        <p class="subtitle">Lean 4 Multi-Kernel Verification &middot; Theorem PageRank &middot; Weighted External Review</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="nav-link primary" href="https://github.com/mathvault-org/MathVault/new/main?filename=Vault/NewTheorem.lean" target="_blank" rel="noopener">+ Submit Proposition</a>
+        <a class="nav-link" href="https://github.com/mathvault-org/MathVault/discussions" target="_blank" rel="noopener">Forum (Discussions)</a>
+        <a class="nav-link" href="https://github.com/mathvault-org/MathVault" target="_blank" rel="noopener">GitHub</a>
+        <div class="meta-badge" id="meta-info">Loading state...</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" id="kpi-grid"></section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="unsolved">Unsolved Board</button>
+      <button class="tab-btn" data-tab="review-queue">Review Queue</button>
+      <button class="tab-btn" data-tab="all-props">All Propositions</button>
+      <button class="tab-btn" data-tab="graph">Dependency Graph</button>
+      <button class="tab-btn" data-tab="leaderboard">2-Axis Leaderboard</button>
+    </nav>
+
+    <section id="tab-unsolved" class="tab-panel active">
+      <div class="panel-header">
+        <h2>Unsolved Board (<code>Hypothesis</code> &mdash; Ranked by PageRank)</h2>
+        <p>Proving a high-PageRank hypothesis triggers a domino effect across downstream <code>Conditional</code> theorems.</p>
+      </div>
+      <div class="table-wrap" id="unsolved-table"></div>
+    </section>
+
+    <section id="tab-review-queue" class="tab-panel">
+      <div class="panel-header">
+        <h2>Review Queue (<code>Unreviewed</code> &mdash; Ranked by PageRank)</h2>
+        <p>Specification audits require consensus across multiple independent reviewers (per-reviewer cap applies).</p>
+      </div>
+      <div class="table-wrap" id="review-queue-table"></div>
+    </section>
+
+    <section id="tab-all-props" class="tab-panel">
+      <div class="panel-header">
+        <h2>All Tracked Propositions</h2>
+        <div class="filters">
+          <input type="search" id="search-input" placeholder="Search theorem name or type..." />
+          <select id="filter-machine">
+            <option value="">All Machine Statuses</option>
+            <option value="Verified">Verified</option>
+            <option value="Conditional">Conditional</option>
+            <option value="Hypothesis">Hypothesis</option>
+            <option value="Disproved">Disproved</option>
+          </select>
+          <select id="filter-review">
+            <option value="">All Review Statuses</option>
+            <option value="Approved">Approved</option>
+            <option value="Unreviewed">Unreviewed</option>
+            <option value="Disputed">Disputed</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap" id="all-props-table"></div>
+    </section>
+
+    <section id="tab-graph" class="tab-panel">
+      <div class="panel-header">
+        <h2>Dependency Graph</h2>
+        <p>Arrows point from dependent theorem &rarr; dependency. Click any node to inspect details.</p>
+      </div>
+      <div class="graph-layout">
+        <div class="graph-canvas-wrap">
+          <svg id="dep-graph" viewBox="0 0 880 520" role="img" aria-label="Proposition Dependency Graph"></svg>
+          <div class="legend">
+            <span class="leg-item"><i class="dot verified"></i>Verified</span>
+            <span class="leg-item"><i class="dot conditional"></i>Conditional</span>
+            <span class="leg-item"><i class="dot hypothesis"></i>Hypothesis</span>
+            <span class="leg-item"><i class="dot disproved"></i>Disproved</span>
+          </div>
+        </div>
+        <aside class="inspector" id="node-inspector">
+          <h3>Proposition Inspector</h3>
+          <p class="muted">Select a node in the graph to view its Lean type, statuses, PageRank, and dependencies.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="tab-leaderboard" class="tab-panel">
+      <div class="panel-header">
+        <h2>2-Axis User Leaderboard</h2>
+        <p>Separating proof-solving impact (<code>Solver</code>) from specification auditing judgment (<code>Reviewer</code>).</p>
+      </div>
+      <div class="split-grid">
+        <div>
+          <h3>Solver Rank</h3>
+          <div class="table-wrap" id="solver-table"></div>
+        </div>
+        <div>
+          <h3>Reviewer Rank</h3>
+          <div class="table-wrap" id="reviewer-table"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

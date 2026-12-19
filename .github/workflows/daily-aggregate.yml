@@ -1,0 +1,95 @@
+name: Daily Board & Ranking Aggregation
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  pull-requests: read
+  issues: read
+
+jobs:
+  aggregate:
+    runs-on: ${{ vars.MATHVAULT_RUNNER || 'ubuntu-latest' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup uv & Python
+        uses: astral-sh/setup-uv@v4
+
+      - name: Install Python dependencies
+        run: uv sync --frozen || uv sync
+
+      - name: Install elan & Lean 4 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Lake & Mathlib artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            .lake/packages
+            .lake/build
+          key: lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}
+          restore-keys: |
+            lake-${{ runner.os }}-
+
+      - name: Fetch Mathlib cache & extract dependency graph
+        run: |
+          lake exe cache get || true
+          lake build Vault mv-extract
+          lake exe mv-extract Vault --output data/extracted_graph.json
+
+      - name: Sync author & solver attributions from Git/GitHub
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: uv run mathvault sync-attributions --repo "${{ github.repository }}"
+
+      - name: Sync GitHub PR reviews & review commands
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: uv run mathvault sync-github --repo "${{ github.repository }}"
+
+      - name: Aggregate PageRank, 2-axis statuses & rankings
+        run: |
+          uv run mathvault aggregate
+          uv run mathvault render
+
+      - name: Run Supervisor Watchlist
+        run: |
+          uv run mathvault supervise --output /tmp/supervisor_report.md
+          cat /tmp/supervisor_report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit updated boards and ledger
+        run: |
+          git config user.name "mathvault-bot"
+          git config user.email "mathvault-bot@users.noreply.github.com"
+          git add data/ BOARDS.md docs/state.json docs/tasks.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(boards): daily MathVault aggregation"
+            git push
+          fi
+
+      - name: Upload GitHub Pages artifact
+        if: github.event.repository.private == false
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy-pages:
+    needs: aggregate
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

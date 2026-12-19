@@ -1,0 +1,22 @@
+# Lean / Lake artifacts
+.lake/
+build/
+*.olean
+*.ilean
+*.trace
+*.hash
+*.c
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+
+# External kernel binaries & temporary exports
+nanoda_bin/
+.cache/
+*.export

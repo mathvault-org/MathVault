@@ -1,0 +1,75 @@
+name: Post Discussion as Bot
+
+on:
+  workflow_dispatch:
+    inputs:
+      category:
+        description: "Discussion category name (e.g. Announcements, Ideas)"
+        required: true
+        default: "Announcements"
+      title:
+        description: "Discussion title"
+        required: true
+      body:
+        description: "Discussion body (Markdown)"
+        required: true
+
+permissions:
+  discussions: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create Discussion via GitHub Actions bot
+        uses: actions/github-script@v7
+        env:
+          DISC_CATEGORY: ${{ inputs.category }}
+          DISC_TITLE: ${{ inputs.title }}
+          DISC_BODY: ${{ inputs.body }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const info = await github.graphql(
+              `query($owner: String!, $name: String!) {
+                repository(owner: $owner, name: $name) {
+                  id
+                  discussionCategories(first: 20) {
+                    nodes { id name }
+                  }
+                }
+              }`,
+              { owner, name: repo }
+            );
+            const repoId = info.repository.id;
+            const cats = info.repository.discussionCategories.nodes;
+            const target = cats.find((c) => c.name === process.env.DISC_CATEGORY);
+            if (!target) {
+              throw new Error(
+                `Category "${process.env.DISC_CATEGORY}" not found. Available: ${cats.map((c) => c.name).join(", ")}`
+              );
+            }
+            const res = await github.graphql(
+              `mutation($repositoryId: ID!, $categoryId: ID!, $title: String!, $body: String!) {
+                createDiscussion(input: {
+                  repositoryId: $repositoryId,
+                  categoryId: $categoryId,
+                  title: $title,
+                  body: $body
+                }) {
+                  discussion { number url author { login } title }
+                }
+              }`,
+              {
+                repositoryId: repoId,
+                categoryId: target.id,
+                title: process.env.DISC_TITLE,
+                body: process.env.DISC_BODY,
+              }
+            );
+            const d = res.createDiscussion.discussion;
+            console.log(`Created #${d.number} by ${d.author?.login}: ${d.url}`);
+            await core.summary
+              .addHeading("Discussion Posted")
+              .addRaw(`Created [#${d.number} ${d.title}](${d.url}) as \`${d.author?.login}\`.`)
+              .write();

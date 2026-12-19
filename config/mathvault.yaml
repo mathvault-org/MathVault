@@ -1,0 +1,55 @@
+lean:
+  allowed_axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  vault_prefix: "Vault."
+  default_module: "Vault"
+
+kernels:
+  required:
+    - lean4
+    - nanoda
+  optional:
+    - lean4lean
+  timeout_seconds: 600
+  lean4_command: ["lake", "build"]
+  lean4lean_command: ["lake", "exe", "lean4lean"]
+  lean4export_command: ["lake", "exe", "lean4export"]
+  nanoda_command: ["nanoda"]
+
+pagerank:
+  alpha: 0.85
+  max_iter: 100
+  tol: 1.0e-6
+
+review:
+  approval_threshold: 100.0
+  dispute_confirm_threshold: 100.0
+  dispute_reject_threshold: 100.0
+  per_reviewer_cap: 40.0
+  min_reviewer_score_to_dispute: 20.0
+  base_reviewer_score: 10.0
+  unverified_pool_cap: 20.0
+
+scoring:
+  approved_hypothesis_bonus: 5.0
+  accurate_approval_bonus: 2.0
+  confirmed_dispute_initiator_bonus: 15.0
+  confirmed_dispute_confirmer_bonus: 5.0
+  faulty_approval_penalty: 25.0
+  rejected_dispute_initiator_penalty: 15.0
+  rejected_dispute_confirmer_penalty: 5.0
+  min_reviewer_score: 0.0
+  finisher_share: 0.5
+
+security:
+  allowed_pr_prefixes:
+    - "Vault/"
+  allowed_pr_files:
+    - "Vault.lean"
+  allowed_pr_extensions:
+    - ".lean"
+    - ".md"
+  bypass_labels:
+    - "maintainer-infra"
