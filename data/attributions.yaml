@@ -11,6 +11,8 @@ propositions:
     - mathvault-bot
   Vault.NumberTheory.Collatz.collatz_odd:
     author: mathvault-bot
+    solvers:
+    - mathvault-bot
   Vault.NumberTheory.Collatz.reachesOne_five:
     author: mathvault-bot
     solver: mathvault-bot
@@ -18,6 +20,8 @@ propositions:
     - mathvault-bot
   Vault.NumberTheory.Collatz.reachesOne_four_mul_add_one:
     author: mathvault-bot
+    solvers:
+    - mathvault-bot
   Vault.NumberTheory.Collatz.reachesOne_of_step:
     author: mathvault-bot
     solver: mathvault-bot
@@ -55,6 +59,8 @@ propositions:
     - mathvault-bot
   Vault.NumberTheory.ErdosStraus.erdos_straus_mod4_eq3:
     author: mathvault-bot
+    solvers:
+    - mathvault-bot
   Vault.NumberTheory.ErdosStraus.erdos_straus_mod4_ne1:
     author: mathvault-bot
     solver: mathvault-bot
@@ -62,8 +68,12 @@ propositions:
     - mathvault-bot
   Vault.NumberTheory.ErdosStraus.erdos_straus_mod8_eq1:
     author: mathvault-bot
+    solvers:
+    - mathvault-bot
   Vault.NumberTheory.ErdosStraus.erdos_straus_mod8_eq5:
     author: mathvault-bot
+    solvers:
+    - mathvault-bot
   Vault.NumberTheory.ErdosStraus.erdos_straus_mul_of_holds:
     author: mathvault-bot
     solver: mathvault-bot
@@ -71,6 +81,8 @@ propositions:
     - mathvault-bot
   Vault.NumberTheory.Goldbach.goldbach_conjecture:
     author: mathvault-bot
+    solvers:
+    - mathvault-bot
   Vault.NumberTheory.Goldbach.goldbach_eight:
     author: mathvault-bot
     solver: mathvault-bot
@@ -88,6 +100,8 @@ propositions:
     - mathvault-bot
   Vault.NumberTheory.Goldbach.isPrime_five:
     author: mathvault-bot
+    solvers:
+    - mathvault-bot
   Vault.NumberTheory.Goldbach.isPrime_three:
     author: mathvault-bot
     solver: mathvault-bot

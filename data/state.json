@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T15:59:48+00:00",
+  "generated_at": "2026-12-19T16:02:24+00:00",
   "lean_version": "4.36.0",
   "summary": {
     "total_propositions": 25,
@@ -103,7 +103,9 @@
       "solver": null,
       "machine_status": "Hypothesis",
       "review_status": "Unreviewed",
-      "solvers": [],
+      "solvers": [
+        "mathvault-bot"
+      ],
       "solver_weights": {},
       "dispute_state": "none",
       "pagerank": 0.03877,
@@ -180,7 +182,9 @@
       "solver": null,
       "machine_status": "Hypothesis",
       "review_status": "Unreviewed",
-      "solvers": [],
+      "solvers": [
+        "mathvault-bot"
+      ],
       "solver_weights": {},
       "dispute_state": "none",
       "pagerank": 0.03877,
@@ -500,7 +504,9 @@
       "solver": null,
       "machine_status": "Hypothesis",
       "review_status": "Unreviewed",
-      "solvers": [],
+      "solvers": [
+        "mathvault-bot"
+      ],
       "solver_weights": {},
       "dispute_state": "none",
       "pagerank": 0.044831,
@@ -579,7 +585,9 @@
       "solver": null,
       "machine_status": "Hypothesis",
       "review_status": "Unreviewed",
-      "solvers": [],
+      "solvers": [
+        "mathvault-bot"
+      ],
       "solver_weights": {},
       "dispute_state": "none",
       "pagerank": 0.041468,
@@ -615,7 +623,9 @@
       "solver": null,
       "machine_status": "Hypothesis",
       "review_status": "Unreviewed",
-      "solvers": [],
+      "solvers": [
+        "mathvault-bot"
+      ],
       "solver_weights": {},
       "dispute_state": "none",
       "pagerank": 0.041468,
@@ -687,7 +697,9 @@
       "solver": null,
       "machine_status": "Hypothesis",
       "review_status": "Unreviewed",
-      "solvers": [],
+      "solvers": [
+        "mathvault-bot"
+      ],
       "solver_weights": {},
       "dispute_state": "none",
       "pagerank": 0.03877,
@@ -840,7 +852,9 @@
       "solver": null,
       "machine_status": "Hypothesis",
       "review_status": "Unreviewed",
-      "solvers": [],
+      "solvers": [
+        "mathvault-bot"
+      ],
       "solver_weights": {},
       "dispute_state": "none",
       "pagerank": 0.03877,
